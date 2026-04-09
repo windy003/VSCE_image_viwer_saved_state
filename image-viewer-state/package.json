@@ -1,0 +1,43 @@
+{
+  "name": "image-viewer-state",
+  "displayName": "Image Viewer with State Memory",
+  "description": "Remembers zoom level and scroll position for each image",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "imageViewerState.imageViewer",
+        "displayName": "Image Viewer (State Memory)",
+        "selector": [
+          { "filenamePattern": "*.png" },
+          { "filenamePattern": "*.jpg" },
+          { "filenamePattern": "*.jpeg" },
+          { "filenamePattern": "*.gif" },
+          { "filenamePattern": "*.bmp" },
+          { "filenamePattern": "*.webp" },
+          { "filenamePattern": "*.svg" },
+          { "filenamePattern": "*.ico" },
+          { "filenamePattern": "*.tiff" },
+          { "filenamePattern": "*.tif" }
+        ],
+        "priority": "default"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}
